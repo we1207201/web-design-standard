@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>macOS 27 液态玻璃 + 写实深空 60fps · 标准模板 v1.4.2</title>
+  <meta name="theme-color" content="#03050C" id="metaThemeColor">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./assets/manifest.json">
+  <script>
+    (function () {
+      var t = localStorage.getItem('demo_theme') || 'dark';
+      var r = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+      document.documentElement.setAttribute('data-theme', r);
+    })();
+  </script>
+  <link rel="stylesheet" href="./tokens-and-glass.css">
+  <style>
+    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 18px 20px 110px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-radius: var(--radius-lg); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; }
+    .btn { border: 1px solid var(--hairline); background: var(--bg-fill); color: var(--text); border-radius: 999px; height: 32px; padding: 0 14px; font: 600 12.5px/1 var(--font-sans); cursor: pointer; }
+    .btn:hover { background: var(--bg-fill-hover); border-color: var(--glass-border); }
+    .hero { text-align: center; padding: 48px 16px 34px; text-shadow: var(--glass-text-shadow); }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.03em; }
+    .hero p { margin: 0 auto; max-width: 600px; color: var(--text-secondary); font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .card { padding: 18px; border-radius: var(--radius-md); }
+    .card h3 { margin: 0 0 6px; font-size: 15px; }
+    .card p { margin: 0; color: var(--text-secondary); font-size: 12.5px; }
+    .dock { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 20; display: flex; gap: 10px; padding: 8px 14px; border-radius: 22px; font-size: 12px; color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="liquid-lens-filter" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+        <feImage id="liquid-lens-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap"/>
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="11" xChannelSelector="R" yChannelSelector="G" result="refracted"/>
+        <feGaussianBlur in="refracted" stdDeviation="0.35"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="sky-horizon"></div>
+    <div class="cosmos-nebula cosmos-nebula-1"></div>
+    <div class="cosmos-nebula cosmos-nebula-2"></div>
+    <div class="cosmos-milkyway"></div>
+    <div class="aurora-ribbon aurora-ribbon-1"></div>
+    <div class="aurora-ribbon aurora-ribbon-2"></div>
+    <canvas id="starfieldCanvas" class="starfield-canvas"></canvas>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar glass-chrome">
+      <div class="brand">
+        <img src="./assets/favicon.svg" alt="">
+        <span>个人网页美化设计标准 · v1.4.2</span>
+      </div>
+      <button id="themeBtn" class="btn" type="button">切换深 / 浅色</button>
+    </header>
+
+    <section class="hero">
+      <h1>macOS 27 液态玻璃 + 写实深空 60fps</h1>
+      <p>零外部 CDN、双模协调（深色写实星海 / 浅色晨曦极光停绘）、4 档玻璃材质、5 类天文流星与 5 种稀有深空事件。</p>
+    </section>
+
+    <main class="grid">
+      <article class="card glass-card"><h3>原生 60fps 渲染</h3><p>无人工限帧，预缓存亮星与行星光晕精灵，切后台/浅色模式自动休眠。</p></article>
+      <article class="card glass-card"><h3>5 类天文流星</h3><p>针尖、镁/钠/钙/铁元素光谱、电离余迹、双生流星偶与终端耀斑火流星。</p></article>
+      <article class="card glass-card"><h3>5 种深空事件</h3><p>人造卫星掠过（含铱星闪耀）、脉冲星、彗星离子尾、新星微闪与高空极光气辉。</p></article>
+      <article class="card glass-card"><h3>零逐卡模糊损耗</h3><p>小卡片使用光学釉面与纯白菲涅尔高光倒角，真模糊仅保留在悬浮主栏与弹窗。</p></article>
+    </main>
+  </div>
+
+  <div class="dock glass-dock">
+    <span>设计标准演示 · v1.4.2</span>
+    <span>·</span>
+    <span>深空实景 · 银河星海</span>
+  </div>
+
+  <script src="./cosmos-v142.js"></script>
+  <script>
+    (function () {
+      var isDark = function () { return document.documentElement.getAttribute('data-theme') === 'dark'; };
+      var inst = window.initCosmosV136({ isDark: isDark });
+      document.getElementById('themeBtn').addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        localStorage.setItem('demo_theme', next);
+        document.documentElement.setAttribute('data-theme', next);
+        var m = document.getElementById('metaThemeColor');
+        if (m) m.setAttribute('content', next === 'dark' ? '#03050C' : '#EEF1F7');
+        if (inst) inst.sync();
+      });
+    })();
+  </script>
+</body>
+</html>
